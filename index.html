@@ -143,9 +143,16 @@ input::-webkit-datetime-edit{padding:0}
 
 /* Resultado, sobre la banda amarilla */
 .band-sun{background:var(--sun);position:relative;overflow:hidden;isolation:isolate}
-.band-sun::before{content:"";position:absolute;z-index:-1;right:-140px;bottom:-260px;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.3)}
+/* Isotipo de Trimodos como marca de agua: blanco translúcido sobre el amarillo (tono sobre tono), con las
+   proporciones del logotipo y recortado por el borde de la banda, como el semicírculo de la cabecera.
+   Siempre en una zona sin cifras: en pantallas grandes, abajo a la derecha, junto a «Compartir resultado» y por
+   debajo del veredicto; en tableta y móvil (una columna), arriba a la derecha, junto al porcentaje. */
+.res-mark{position:absolute;z-index:-1;pointer-events:none;width:240px;height:240px;right:-56px;top:-56px;
+  fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:5.5;stroke-linejoin:miter}
+@media (min-width:992px){.res-mark{right:-32px;top:auto;bottom:-92px;stroke-opacity:.32}}
+@media (max-width:575.98px){.res-mark{width:200px;height:200px;right:-52px;top:-48px}}
 .res{padding-block:48px;display:grid;gap:24px}
-@media (max-width:767.98px){.res{padding-block:32px;gap:20px}.band-sun::before{display:none}}
+@media (max-width:767.98px){.res{padding-block:32px;gap:20px}}
 .res-kicker{font:700 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase}
 .res-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
 .res-amounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
@@ -415,6 +422,8 @@ html.embedded .hero-in{padding-block:28px 32px}
   </section>
 
   <section class="band-sun" aria-labelledby="hRes">
+    <!-- Isotipo de Trimodos (marca de agua). El mismo trazado se usa en la imagen de «Compartir resultado». -->
+    <svg class="res-mark" aria-hidden="true" focusable="false" viewBox="0 0 100 100"><path id="isoPath" d="M2.75 2.75H97.25V97.25H2.75Z M2.75 32H97.25 M50 2.75V97.25 M2.75 97.25L50 2.75 M50 2.75L97.25 97.25 M2.75 59.6A61.5 61.5 0 0 0 97.25 59.6"/></svg>
     <div class="container res">
       <h2 class="res-kicker" id="hRes">Resultado</h2>
       <div class="res-top">
@@ -1033,7 +1042,12 @@ async function imagenResultado(){
   // Resultado sobre amarillo
   const ry=748,rh=404;
   x.save();roundRect(x,60,ry,W-120,rh,24);x.fillStyle=SUN;x.fill();x.clip();
-  x.fillStyle="rgba(255,255,255,.3)";x.beginPath();x.arc(W-90,ry+rh+40,250,0,Math.PI*2);x.fill();x.restore();
+  // Isotipo de Trimodos como marca de agua, igual que en la página: blanco translúcido, en la esquina superior
+  // derecha de la tarjeta (junto al porcentaje, sin tocar cifras) y recortado por sus bordes
+  // El borde inferior del isotipo se apoya justo sobre la línea divisoria (ry+216)
+  const iso=new Path2D($("isoPath").getAttribute("d")),isoW=270;
+  x.translate(W-60-isoW+56,ry+216-isoW);x.scale(isoW/100,isoW/100);
+  x.lineWidth=5.5;x.lineJoin="miter";x.strokeStyle="rgba(255,255,255,.34)";x.stroke(iso);x.restore();
   x.fillStyle=INK;x.font=`700 24px ${DISP}`;x.fillText(L.imBig,100,ry+66);
   x.font=`600 120px ${DISP}`;x.fillText(LAST.pct==null?"—":pc(LAST.pct,2,true),94,ry+182);
   x.fillStyle="rgba(33,37,41,.2)";x.fillRect(100,ry+216,W-200,2);
