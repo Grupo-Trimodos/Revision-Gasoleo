@@ -99,9 +99,6 @@ h1{font-size:calc(1.425rem + 2.1vw)}
 .box{background:var(--white);border-radius:var(--r-box);padding:24px;display:grid;gap:16px;align-content:start;min-width:0}
 @media (max-width:575.98px){.box{padding:20px 16px}}
 .box header{display:grid;gap:6px}
-.kicker{display:flex;align-items:center;gap:8px;font:700 13px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
-.kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--stinsa)}
-.real .kicker::before{background:var(--transargi)}
 .panel h2{color:var(--stinsa)}
 .panel.real h2{color:var(--transargi-title)}
 .help{color:var(--muted);font-size:15px}
@@ -134,6 +131,7 @@ input::-webkit-datetime-edit{padding:0}
 .readout .big{font:600 30px/1.1 var(--f-display);font-variant-numeric:tabular-nums lining-nums}
 .readout .unit{color:var(--muted);font-size:15px}
 .readout .weeks{flex-basis:100%;font-size:14px;color:var(--muted);margin-top:4px}
+.readout .weeks:empty{display:none}
 .checks{display:flex;flex-wrap:wrap;gap:10px 32px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4;cursor:pointer}
 .check input{width:18px;height:18px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--dark)}
@@ -161,7 +159,6 @@ input::-webkit-datetime-edit{padding:0}
 .k{font:700 13px/1.35 var(--f-display);letter-spacing:.08em;text-transform:uppercase}
 .v{font:600 clamp(30px,3.4vw,42px)/1.1 var(--f-display);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;margin-top:6px}
 .v.xl{font-size:clamp(50px,7.4vw,92px);line-height:1;letter-spacing:-.02em}
-.s{font-size:15px;color:var(--ink-soft);margin-top:4px}
 .verdict{display:flex;gap:12px;align-items:flex-start;border-radius:var(--r-box);padding:16px 18px;background:rgba(255,255,255,.75);color:var(--ink)}
 .verdict .v-ico{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--f-display);background:var(--ink);color:#fff}
 .verdict.ok{background:var(--dark);color:#fff}
@@ -172,7 +169,6 @@ input::-webkit-datetime-edit{padding:0}
 .res-sec{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:16px}
 .res-sec b{font:600 18px/1.2 var(--f-display);font-variant-numeric:tabular-nums lining-nums}
 .res-sec .sep{color:var(--ink-soft)}
-.res-sec .note{font-size:14px;color:var(--ink-soft)}
 @media (max-width:575.98px){.res-sec{column-gap:16px}.res-sec .sep{display:none}}
 .res-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .btn-pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:var(--r-pill);padding:10px 28px;background:var(--white);color:var(--ink);font:400 18px/1.2 var(--f-display);cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .15s ease-out,color .15s ease-out}
@@ -219,7 +215,7 @@ tr.in-ref td{background:var(--band-a)}
 tr.in-real td{background:var(--band-b)}
 .ctable{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
 .ctable table td,.ctable table th{text-align:left;white-space:normal}
-.legal{display:grid;gap:8px;font-size:14px;color:var(--muted-2);max-width:92ch}
+.legal{display:grid;gap:8px;font-size:14px;color:var(--muted-2)}
 .legal b{color:var(--ink);font-weight:500}
 .legal p{text-wrap:pretty}
 .nw{white-space:nowrap}
@@ -238,8 +234,7 @@ tr.in-real td{background:var(--band-b)}
 @media (max-width:767.98px){.foot-cols{grid-template-columns:1fr}.foot-in{padding-block:36px 24px}}
 .foot h2{font:700 18px/1.3 var(--f-body);margin-bottom:12px}
 .foot p{line-height:1.7}
-.foot .about{max-width:56ch}
-.units{margin-top:10px;font:500 16px var(--f-display)}
+.units{font:500 16px var(--f-display)}
 .u-st{color:var(--stinsa-ink)} .u-ta{color:var(--transargi-ink)} .u-in{color:var(--intraser)}
 .btn-mini{font:400 13px/1 var(--f-body);border:1px solid var(--field-line);background:var(--white);color:var(--ink);border-radius:var(--r-pill);padding:4px 10px;cursor:pointer;margin-left:8px;vertical-align:1px}
 .copy{font-size:15px;color:var(--muted-2)}
@@ -276,7 +271,6 @@ html.embedded .hero-in{padding-block:28px 32px}
   .calc{padding-block:16px 24px;gap:12px}.pair{gap:12px}
   .box{padding:16px;gap:14px}
   .box header{gap:2px}
-  .kicker{font-size:12px}
   .box .h4{font-size:21px}
   .help,.mode .lbl{display:none}
   .field[data-for=date] label,.field[data-for=month] label,.field[data-for=nat] label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -291,7 +285,6 @@ html.embedded .hero-in{padding-block:28px 32px}
   .readout .big{font-size:28px}
   .readout .unit{font-size:14px}
   .readout .weeks{margin-top:2px;font-size:13.5px;line-height:1.45}
-  .readout .weeks:empty{display:none}
   .checks{gap:12px}
   .check{font-size:15px;align-items:center;min-height:24px}
   .check input{margin:0}
@@ -310,7 +303,7 @@ html.embedded .hero-in{padding-block:28px 32px}
   .verdict:not(.info){align-items:center}
   .res-sec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:15px}
   .res-sec b{font-size:16px;text-align:right}
-  .res-sec .note,.res-sec .sep{display:none}
+  .res-sec .sep{display:none}
   .res-actions .btn-pill{min-height:48px}
   .more{padding-block:16px 28px;gap:20px}
   .acc summary{font-size:18px;padding:16px 36px 16px 0}
@@ -323,8 +316,6 @@ html.embedded .hero-in{padding-block:28px 32px}
   .foot-cols{gap:20px}
   .foot h2{font-size:17px;margin-bottom:8px}
   .foot p{font-size:15px;line-height:1.6}
-  .foot .about{display:none}
-  .units{margin-top:0}
   .copy{font-size:13px}
 }
 
@@ -346,7 +337,7 @@ html.embedded .hero-in{padding-block:28px 32px}
   <section class="hero" aria-labelledby="hTitle">
     <div class="container hero-in">
       <h1 id="hTitle"><span class="d-only">Calculadora de revisión del precio del transporte por gasóleo</span><span class="m-only">Revisión del precio por gasóleo</span></h1>
-      <p class="lead d-only" id="hLede">Calcula cuánto debe cambiar el precio de un transporte por carretera cuando sube o baja el gasóleo. Por ley (art. 38 de la Ley 15/2009), el precio se revisa cuando el gasóleo varía un 5 % o más entre la fecha del contrato y la del transporte.</p>
+      <p class="lead d-only" id="hLede">Calcula cuánto debe cambiar el precio de un transporte por carretera cuando el gasóleo varía un 5 % o más entre la fecha del contrato y la del transporte, según el art. 38 de la Ley 15/2009.</p>
       <p class="updated"><span id="lblUpdated">Precios oficiales actualizados a:</span> <b id="stLast">…</b></p>
       <p class="notice" id="stMsg" role="status" hidden></p>
     </div>
@@ -358,7 +349,6 @@ html.embedded .hero-in{padding-block:28px 32px}
       <div class="pair">
         <section class="box panel ref" id="pRef" aria-labelledby="hRef">
           <header>
-            <p class="kicker" id="tagRef">Referencia</p>
             <h2 class="h4" id="hRef">Fecha del contrato</h2>
             <p class="help" id="helpRef">Precio del gasóleo cuando se pactó el precio del transporte.</p>
           </header>
@@ -373,12 +363,11 @@ html.embedded .hero-in{padding-block:28px 32px}
             <div class="field" data-for="month"><label for="refMonth">Mes</label><input type="month" id="refMonth"></div>
             <div class="field" data-for="nat"><label for="refNat">Mes natural</label><input type="month" id="refNat"></div>
           </div>
-          <div class="readout"><span class="big" id="refVal">—</span><span class="unit">€/litro</span><p class="weeks d-only" id="refWeeks"></p><p class="weeks m-only" id="refWeeksS"></p></div>
+          <div class="readout"><span class="big" id="refVal">—</span><span class="unit">€/litro</span><p class="weeks" id="refWeeks"></p></div>
         </section>
 
         <section class="box panel real" id="pReal" aria-labelledby="hReal">
           <header>
-            <p class="kicker" id="tagReal">Realización</p>
             <h2 class="h4" id="hReal">Fecha del transporte</h2>
             <p class="help" id="helpReal">Precio del gasóleo cuando se hizo el transporte.</p>
           </header>
@@ -394,7 +383,7 @@ html.embedded .hero-in{padding-block:28px 32px}
             <div class="field" data-for="month"><label for="realMonth">Mes</label><input type="month" id="realMonth"></div>
             <div class="field" data-for="nat"><label for="realNat">Mes natural</label><input type="month" id="realNat"></div>
           </div>
-          <div class="readout"><span class="big" id="realVal">—</span><span class="unit">€/litro</span><p class="weeks d-only" id="realWeeks"></p><p class="weeks m-only" id="realWeeksS"></p></div>
+          <div class="readout"><span class="big" id="realVal">—</span><span class="unit">€/litro</span><p class="weeks" id="realWeeks"></p></div>
         </section>
       </div>
 
@@ -430,11 +419,11 @@ html.embedded .hero-in{padding-block:28px 32px}
         <div><p class="k" id="kPct">Variación del precio del transporte</p><p class="v xl" id="rPct">—</p></div>
         <div class="res-amounts">
           <div><p class="k" id="kDP">Importe a revisar</p><p class="v" id="rDP">—</p></div>
-          <div><p class="k" id="kNP">Nuevo precio</p><p class="v" id="rNP">—</p><p class="s d-only" id="sNP"></p></div>
+          <div><p class="k" id="kNP">Nuevo precio</p><p class="v" id="rNP">—</p></div>
         </div>
       </div>
       <div class="verdict info" id="rVerdict"><span class="v-ico" aria-hidden="true" id="rVerdictI">–</span><span class="v-txt"><span class="v-t" id="rVerdictT">—</span><span class="v-d" id="rVerdictD"></span></span></div>
-      <p class="res-sec"><span id="kG">Variación del gasóleo (G)</span> <b id="rG">—</b><span class="sep" aria-hidden="true">·</span><span id="kC">Coeficiente C</span> <b id="rC">—</b> <span class="note" id="rCs"></span></p>
+      <p class="res-sec"><span id="kG">Variación del gasóleo (G)</span> <b id="rG">—</b><span class="sep" aria-hidden="true">·</span><span id="kC">Coeficiente C</span> <b id="rC">—</b></p>
       <div class="res-actions">
         <button type="button" id="btnShare" class="btn-pill"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span id="btnShareTxt">Compartir resultado</span></button>
         <p class="share-msg" id="shareMsg" aria-live="polite"></p>
@@ -476,7 +465,7 @@ html.embedded .hero-in{padding-block:28px 32px}
       <details id="detChart">
         <summary><span id="detChartT">Evolución del precio del gasóleo</span></summary>
         <div class="acc-body">
-          <div class="legend"><span><i style="background:var(--dark)"></i><span id="lgSeries">Precio</span></span><span><i style="background:var(--band-a)"></i><span id="lgRef">Referencia</span></span><span><i style="background:var(--band-b)"></i><span id="lgReal">Realización</span></span></div>
+          <div class="legend"><span><i style="background:var(--dark)"></i><span id="lgSeries">Precio</span></span><span><i style="background:var(--band-a)"></i><span id="lgRef">Contrato</span></span><span><i style="background:var(--band-b)"></i><span id="lgReal">Transporte</span></span></div>
           <div class="svgbox"><svg id="svg" role="img" aria-label="Gráfica del precio semanal del gasóleo" width="100%" height="260"></svg></div>
         </div>
       </details>
@@ -488,6 +477,7 @@ html.embedded .hero-in{padding-block:28px 32px}
             <p><b id="sumT">Tu cálculo</b></p>
             <p class="mono" id="rFormula">—</p>
             <p><span id="lblBasis">Precio usado para G:</span> <span id="rGs"></span></p>
+            <p><span id="lblC">Coeficiente C:</span> <span id="rCs"></span></p>
           </div>
           <p class="mono" id="howF">ΔP = G × P × C / 100 &nbsp;·&nbsp; G = (P<sub>transporte</sub> − P<sub>referencia</sub>) / P<sub>referencia</sub> × 100</p>
           <p id="howR">G se redondea al número de decimales elegido (redondeo aritmético: 5 o más sube) antes de multiplicarlo por C. Ese G redondeado es también el que se compara con el umbral.</p>
@@ -510,9 +500,7 @@ html.embedded .hero-in{padding-block:28px 32px}
 
     <div class="legal">
       <div class="norms" id="legalNorms"><b id="normsT">Normativa:</b><div class="norms-w"><ul id="normsL"><li>Ley&nbsp;15/2009, art.&nbsp;38</li><li>Orden FOM/1882/2012, condición&nbsp;3.4</li><li>Real <span class="nw">Decreto-ley</span>&nbsp;9/2026<span class="d-only"> (desde el&nbsp;16/04/2026)</span></li><li>Real <span class="nw">Decreto-ley</span>&nbsp;18/2026<span class="d-only"> (desde el&nbsp;01/07/2026)</span></li></ul></div></div>
-      <p class="d-only" id="legalShort"><b>Resultado orientativo.</b> Depende de los datos introducidos y Grupo Trimodos no se hace responsable de las decisiones que se tomen a partir de él. Para una reclamación o un litigio, contrástalo con la calculadora oficial del Ministerio de Transportes y Movilidad Sostenible.</p>
-      <p class="d-only" id="srcTxt">Precios: evolución semanal del gasóleo de automoción en España publicada por el Ministerio de Transportes y Movilidad Sostenible.</p>
-      <p class="m-only" id="legalM"><b>Resultado orientativo.</b> Grupo Trimodos no se hace responsable de las decisiones que se tomen a partir de él. Precios del <span class="nw">Ministerio de Transportes</span>.</p>
+      <p id="legalTxt"><b>Resultado orientativo.</b> Grupo Trimodos no se hace responsable de su uso; contrástalo con la calculadora oficial del Ministerio.</p>
     </div>
   </section>
 </main>
@@ -522,7 +510,6 @@ html.embedded .hero-in{padding-block:28px 32px}
     <div class="foot-cols">
       <div>
         <h2 id="fAboutT">Grupo Trimodos</h2>
-        <p class="about" id="fAbout">Somos una compañía de transportes y logística especializada en el transporte intermodal. Tras más de 40 años de experiencia, seguimos trabajando con un mismo objetivo: ayudar a las empresas a optimizar sus redes logísticas de forma eficaz, cercana y honesta.</p>
         <p class="units"><span class="u-st">Stinsa</span> · <span class="u-ta">Transargi</span> · <span class="u-in">Intraser</span></p>
       </div>
       <div>
@@ -550,15 +537,15 @@ const TX={
  es:{loc:"es-ES",pct:" %",
   loadFail:m=>"No se pudieron cargar los precios ("+m+"). Recarga la página en unos segundos.",
   wNoMonth:"El Ministerio no tiene precios publicados para ese mes.",wNoDate:"El Ministerio aún no ha publicado ningún precio en esa fecha o después.",
-  wDate:d=>"Precio del "+d+" (primera fecha publicada igual o posterior)",
-  wMonth:(n,mes,l)=>"Media de "+n+(n===1?" semana":" semanas")+" de "+mes+": "+l,monthOf:(m,y)=>m+" de "+y,
+  wDate:d=>"Precio del "+d,
+  wMonth:mes=>"Media de las semanas de "+mes,monthOf:(m,y)=>m+" de "+y,
   wIncomplete:" · El mes aún no está completo.",
-  wManual:"Precio introducido a mano.",wManualNo:"Escribe el precio en €/litro.",wNoWeek:"El Ministerio no tiene precio publicado para esa semana.",
-  wWeek:(a,b,p)=>"Semana del "+a+" al "+b+" (precio publicado el "+p+")",
-  wNat:(mes,n,l)=>"Media diaria de "+mes+" ("+n+(n===1?" día":" días")+"): "+l,dd:n=>n+" d",wNatPartial:n=>" · Faltan "+n+(n===1?" día":" días")+" sin precio publicado.",
+  wManualNo:"Escribe el precio en €/litro.",wNoWeek:"El Ministerio no tiene precio publicado para esa semana.",
+  wWeek:(a,b)=>"Semana del "+a+" al "+b,
+  wNat:mes=>"Media diaria de "+mes,wNatPartial:n=>" · Faltan "+n+(n===1?" día":" días")+" sin precio publicado.",
   manualLbl:"Precio manual",manualDet:"Introducido a mano",weekLbl:(a,b)=>"Semana "+a+"–"+b,natLbl:m=>m+" (mes natural)",natDet:n=>"Media diaria de "+n+(n===1?" día":" días"),cManPrice:"precio manual",
   cMan:"fijado a mano",cFixed:"coeficiente fijo anterior, verifícalo",
-  eur:v=>v+" €",agreed:v=>"Precio pactado: "+v,
+  eur:v=>v+" €",
   fNoRound:g=>"Sin redondear (G = "+g+") · ",fRound:g=>"G sin redondear "+g+" · ",
   vMissing:["Faltan datos","Completa las fechas y el precio del gasóleo para ver el resultado."],
   vThr:(t,g)=>["Revisión obligatoria","La variación del gasóleo ("+g+") alcanza el umbral del "+t+"."],
@@ -586,15 +573,15 @@ const TX={
  en:{loc:"en-GB",pct:"%",
   loadFail:m=>"The prices could not be loaded ("+m+"). Reload the page in a few seconds.",
   wNoMonth:"The Ministry has not published any prices for that month.",wNoDate:"The Ministry has not yet published a price on or after that date.",
-  wDate:d=>"Price of "+d+" (first published date on or after it)",
-  wMonth:(n,mes,l)=>"Average of "+n+(n===1?" week":" weeks")+" in "+mes+": "+l,monthOf:(m,y)=>m+" "+y,
+  wDate:d=>"Price of "+d,
+  wMonth:mes=>"Average of the weeks in "+mes,monthOf:(m,y)=>m+" "+y,
   wIncomplete:" · The month is not yet complete.",
-  wManual:"Price entered manually.",wManualNo:"Enter the price in €/litre.",wNoWeek:"The Ministry has not published a price for that week.",
-  wWeek:(a,b,p)=>"Week from "+a+" to "+b+" (price published on "+p+")",
-  wNat:(mes,n,l)=>"Daily average for "+mes+" ("+n+(n===1?" day":" days")+"): "+l,dd:n=>n+" d",wNatPartial:n=>" · "+n+(n===1?" day has":" days have")+" no published price yet.",
+  wManualNo:"Enter the price in €/litre.",wNoWeek:"The Ministry has not published a price for that week.",
+  wWeek:(a,b)=>"Week from "+a+" to "+b,
+  wNat:mes=>"Daily average for "+mes,wNatPartial:n=>" · "+n+(n===1?" day has":" days have")+" no published price yet.",
   manualLbl:"Manual price",manualDet:"Entered manually",weekLbl:(a,b)=>"Week "+a+"–"+b,natLbl:m=>m+" (calendar month)",natDet:n=>"Daily average of "+n+(n===1?" day":" days"),cManPrice:"manual price",
   cMan:"set manually",cFixed:"previous fixed coefficient, please check",
-  eur:v=>"€"+v,agreed:v=>"Agreed price: "+v,
+  eur:v=>"€"+v,
   fNoRound:g=>"Not rounded (G = "+g+") · ",fRound:g=>"G before rounding "+g+" · ",
   vMissing:["Data missing","Fill in the dates and the diesel price to see the result."],
   vThr:(t,g)=>["Revision required","The change in diesel price ("+g+") reaches the "+t+" threshold."],
@@ -625,10 +612,10 @@ const TX={
 const STATIC_EN=[
  ["#skipLink","Skip to content"],
  ["#hTitle","<span class=\"d-only\">Diesel price revision calculator for haulage</span><span class=\"m-only\">Diesel price revision</span>"],
- ["#hLede","Work out how much the price of a road haulage job should change when diesel goes up or down. By law (Spanish Law 15/2009, art. 38), the price is revised when diesel changes by 5% or more between the contract date and the date of carriage."],
+ ["#hLede","Work out how much the price of a road haulage job should change when diesel varies by 5% or more between the contract date and the date of carriage, under Spanish Law 15/2009, art. 38."],
  ["#lblUpdated","Official prices updated to:"],["#hData","Calculation details"],
- ["#tagRef","Reference"],["#hRef","Contract date"],["#helpRef","Diesel price when the haulage price was agreed."],
- ["#tagReal","Carriage"],["#hReal","Date of carriage"],["#helpReal","Diesel price when the goods were carried."],
+ ["#hRef","Contract date"],["#helpRef","Diesel price when the haulage price was agreed."],
+ ["#hReal","Date of carriage"],["#helpReal","Diesel price when the goods were carried."],
  ["#modeRef","Price based on"],["#modeReal","Price based on"],
  [".seg button[data-mode=manual]","Manual"],[".seg button[data-mode=date]","Day"],[".seg button[data-mode=week]","Week"],[".seg button[data-mode=month]","Month"],[".seg button[data-mode=nat]","Calendar month"],
  ["label[for=refMan]","Price (€/litre)"],["label[for=realMan]","Price (€/litre)"],["label[for=realMdate]","Date of carriage"],["[data-for=date] label","Day"],["[data-for=week] label","Any day of the week"],["[data-for=month] label","Month"],["[data-for=nat] label","Calendar month"],[".readout .unit","€/litre"],
@@ -647,8 +634,8 @@ const STATIC_EN=[
  ["#rnd option[value=none]","No rounding"],["#rnd option[value='0']","0 decimal places (43%)"],["#rnd option[value='1']","1 decimal place (42.6%)"],
  ["#rnd option[value='2']","2 decimal places (42.57%)"],["#rnd option[value='3']","3 decimal places (42.573%)"],["#rnd option[value='4']","4 decimal places (42.5731%)"],
  ["#cManTxt","Set coefficient C manually"],["label[for=cVal]","Coefficient C"],
- ["#detChartT","Diesel price trend"],["#lgRef","Reference"],["#lgReal","Carriage"],["#svg","@aria:Chart of the weekly diesel price"],
- ["#detHowT","How it is calculated"],["#sumT","Your calculation"],["#lblBasis","Price used for G:"],
+ ["#detChartT","Diesel price trend"],["#lgRef","Contract"],["#lgReal","Carriage"],["#svg","@aria:Chart of the weekly diesel price"],
+ ["#detHowT","How it is calculated"],["#sumT","Your calculation"],["#lblBasis","Price used for G:"],["#lblC","Coefficient C:"],
  ["#howF","ΔP = G × P × C / 100 &nbsp;·&nbsp; G = (P<sub>carriage</sub> − P<sub>reference</sub>) / P<sub>reference</sub> × 100"],
  ["#howR","G is rounded to the chosen number of decimal places (round half up) before being multiplied by C. That rounded G is also the one compared with the threshold."],
  ["#howL","<li><b>Manual:</b> the price you enter, in €/litre. <b>Day:</b> the price for the first published date on or after the chosen day. <b>Week:</b> the price for the week (Monday to Sunday) containing the chosen day. <b>Month:</b> simple average of the weeks published in that month. <b>Calendar month:</b> each day of the month takes the price of the first published week on or after that day (as in “Day”) and all calendar days of the month are averaged.</li><li><b>Price for G (automatic):</b> carriage from 16/04/2026, Pmed (pump price excl. VAT and, for MAM ≥ 7.5 t, excluding the professional diesel refund); from 22/03 to 15/04/2026, pre-tax price; earlier, pump price.</li><li><b>Coefficient C:</b> from 01/07/2026 (Royal Decree-law 18/2026) based on the Pmed at the time of carriage; from 16/04 to 30/06/2026 (Royal Decree-law 9/2026) based on the pre-tax price; earlier, a fixed coefficient per vehicle. If the carriage is entered by week or month, the same average price is used; with a manual price, that price.</li><li>Revision is mandatory when |G| ≥ 5% or a lower threshold agreed in writing, and always in continuous contracts at each billing period. Extraordinary diesel subsidies may not be taken into account.</li>"],
@@ -657,10 +644,7 @@ const STATIC_EN=[
  ["#howCT","Coefficient C tables"],["#ct18T","RDL 18/2026 · Pmed (€/l)"],["#ct9T","RDL 9/2026 · Pre-tax price (€/l)"],
  ["#normsT","Legislation:"],
  ["#normsL","<li>Law&nbsp;15/2009, art.&nbsp;38</li><li>Order FOM/1882/2012, condition&nbsp;3.4</li><li>Royal <span class=\"nw\">Decree-law</span>&nbsp;9/2026<span class=\"d-only\"> (from&nbsp;16/04/2026)</span></li><li>Royal <span class=\"nw\">Decree-law</span>&nbsp;18/2026<span class=\"d-only\"> (from&nbsp;01/07/2026)</span></li>"],
- ["#legalShort","<b>For guidance only.</b> The result depends on the data entered and Grupo Trimodos accepts no liability for decisions taken on the basis of it. For a claim or dispute, check it against the official calculator of the Spanish Ministry of Transport and Sustainable Mobility."],
- ["#srcTxt","Prices: weekly automotive diesel prices in Spain published by the Spanish Ministry of Transport and Sustainable Mobility."],
- ["#legalM","<b>For guidance only.</b> Grupo Trimodos accepts no liability for decisions taken on the basis of this result. Prices from the <span class=\"nw\">Spanish Ministry of Transport</span>."],
- ["#fAbout","We are a transport and logistics company specialising in intermodal transport. After more than 40 years of experience, we keep working towards the same goal: helping businesses optimise their logistics networks efficiently, closely and honestly."],
+ ["#legalTxt","<b>For guidance only.</b> Grupo Trimodos accepts no liability for its use; check it against the Spanish Ministry of Transport’s official calculator."],
  ["#fTalkT","Let’s talk"]
 ];
 // Idioma: ?lang=es|en → (incrustada) mensaje «trimodos:lang» de la web → (independiente) la última elección → navegador.
@@ -852,22 +836,16 @@ function sync(){
 
 const BN=b=>L.basis[b];
 const eur=v=>L.eur(nf(v,2));
+// Línea bajo cada precio: solo de qué fecha o periodo sale (el detalle está en «Cómo se calcula»).
+// Los avisos (falta el precio, mes incompleto) se añaden detrás.
 function weeksText(sel,spec){
-  if(spec.mode==="manual")return sel.manual!=null?L.wManual:L.wManualNo;
-  if(!sel.items.length)return spec.mode==="week"?L.wNoWeek:(spec.mode==="month"||spec.mode==="nat")?L.wNoMonth:L.wNoDate;
-  const r0=sel.items[0].row;
-  if(spec.mode==="date")return L.wDate(fmtDate(r0.ms));
-  if(spec.mode==="week"){const mon=mondayOf(isoToMs(spec.week));return L.wWeek(fmtDate(mon).slice(0,5),fmtDate(mon+6*DAY),fmtDate(r0.ms))}
-  const v=spec.mode==="nat"?spec.nat:spec.month,[y,m]=v.split("-").map(Number),mes=L.monthOf(L.months[m-1],y);
-  if(spec.mode==="month")return L.wMonth(sel.items.length,mes,sel.items.map(i=>fmtDate(i.row.ms).slice(0,5)).join(", "));
-  const usados=sel.days-sel.missing;
-  return L.wNat(mes,usados,sel.items.map(i=>fmtDate(i.row.ms).slice(0,5)+" ("+L.dd(i.w)+")").join(", "))+(sel.missing?L.wNatPartial(sel.missing):"");
-}
-// Versión corta para el móvil: una línea con lo esencial. Los avisos (falta el precio) se muestran enteros.
-function weeksShort(sel,spec){
   if(spec.mode==="manual")return sel.manual!=null?"":L.wManualNo;
-  if(!sel.items.length)return weeksText(sel,spec);
-  return specDetail(rowsOf(sel),spec)+(spec.mode==="nat"&&sel.missing?L.wNatPartial(sel.missing):"");
+  if(!sel.items.length)return spec.mode==="week"?L.wNoWeek:(spec.mode==="month"||spec.mode==="nat")?L.wNoMonth:L.wNoDate;
+  if(spec.mode==="date")return L.wDate(fmtDate(sel.items[0].row.ms));
+  if(spec.mode==="week"){const mon=mondayOf(isoToMs(spec.week));return L.wWeek(fmtDate(mon).slice(0,5),fmtDate(mon+6*DAY))}
+  const v=spec.mode==="nat"?spec.nat:spec.month,[y,m]=v.split("-").map(Number),mes=L.monthOf(L.months[m-1],y);
+  if(spec.mode==="month")return L.wMonth(mes);
+  return L.wNat(mes)+(sel.missing?L.wNatPartial(sel.missing):"");
 }
 
 let LAST={},liveT=0;
@@ -881,9 +859,8 @@ function calc(){
   const r={v:valueOf(sr,basis,ge)},t={v:valueOf(st,basis,ge)};
   $("refVal").textContent=nf(r.v,5);$("realVal").textContent=nf(t.v,5);
   $("refWeeks").textContent=weeksText(sr,S.ref);$("realWeeks").textContent=weeksText(st,S.real);
-  $("refWeeksS").textContent=weeksShort(sr,S.ref);$("realWeeksS").textContent=weeksShort(st,S.real);
   const lastData=lastRow().ms;
-  if(S.real.mode==="month"&&isFinite(tEnd)&&tEnd>lastData+6*DAY&&wt.length){$("realWeeks").textContent+=L.wIncomplete;$("realWeeksS").textContent+=L.wIncomplete}
+  if(S.real.mode==="month"&&isFinite(tEnd)&&tEnd>lastData+6*DAY&&wt.length)$("realWeeks").textContent+=L.wIncomplete;
 
   // C
   let C=null,cNote="";
@@ -901,11 +878,10 @@ function calc(){
   const dP=(pct!=null&&isFinite(S.price))?S.price*pct/100:null;
   $("rG").textContent=G==null?"—":pc(G,gd,true);
   $("rGs").textContent=BN(basis)+(basis==="pmed"?" · "+(ge?L.mmaGe:L.mmaLt):"");
-  $("rC").textContent=C==null?"—":nf(C,2);$("rCs").textContent=cNote?"("+cNote+")":"";
+  $("rC").textContent=C==null?"—":nf(C,2);$("rCs").textContent=C==null?"—":nf(C,2)+(cNote?" ("+cNote+")":"");
   $("rPct").textContent=pct==null?"—":pc(pct,2,true);
   $("rDP").textContent=dP==null?"—":(LANG==="en"?(dP>0?"+":dP<0?"−":"")+"€"+nf(Math.abs(dP),2):(dP>0?"+":"")+nf(dP,2)+" €");
   $("rNP").textContent=dP==null?"—":eur(S.price+dP);
-  $("sNP").textContent=isFinite(S.price)?L.agreed(eur(S.price)):"";
   $("rFormula").textContent=(G!=null&&C!=null)?((nd==null?L.fNoRound(pc(G0,6)):L.fRound(pc(G0,6)))+"ΔP = "+nf(G,gd)+" × "+(isFinite(S.price)?nf(S.price,2):"P")+" × "+nf(C,2)+" / 100"):"—";
   const v=$("rVerdict"),thr=isFinite(S.thr)?S.thr:5;
   let vt,vc;
