@@ -224,13 +224,22 @@ Resultado de la prueba (Chrome, 19/11/2026):
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. **Actions** → «Publicar la calculadora» → **Run workflow**, y después «Actualizar precios del gasóleo» → **Run workflow**.
 
+Para saber si está hecho: en **Actions** debe haber ejecuciones de «Actualizar precios del gasóleo». Si solo aparece «pages build and deployment», las Actions siguen desactivadas y los precios no se actualizan (así estuvo hasta el 03/12/2026: la calculadora se quedó en la Excel del 17/11).
+
 ## Cómo se actualizan los datos
 
-`.github/workflows/actualizar.yml` ejecuta `scripts/actualizar.py` cada 2 horas de miércoles a viernes. El script busca en la página del Ministerio el enlace a la última Excel, la descarga, lee las hojas «PRECIOS_DEL_GASOLEO» y «PRECIOS DE REFERENCIA» y, si hay cambios, guarda `data.json`.
+`.github/workflows/actualizar.yml` ejecuta `scripts/actualizar.py` cada hora de miércoles a viernes y una vez al día el resto de la semana (GitHub retrasa o se salta a menudo las ejecuciones programadas). El script toma los precios de dos fuentes del Ministerio:
+
+- **La Excel semanal.** Busca en la página del Ministerio el enlace a la última Excel, la descarga y lee las hojas «PRECIOS_DEL_GASOLEO» y «PRECIOS DE REFERENCIA».
+- **La calculadora oficial** (`apps.fomento.gob.es`). Publica el Pmed unos días antes que la Excel e incluye los días de cambio de impuestos (29/03, 07/07 y 07/08/2026). Desde 2026, el Pmed (≥ 7,5 t y < 7,5 t) y las fechas salen de ella; PVP, IEH, PAI y devolución, de la Excel. Si no responde, se usa solo la Excel, y si `data.json` ya tenía datos suyos, no se toca.
+
+Si hay cambios, guarda `data.json`. La calculadora toma como último precio la última fecha con PVP o con Pmed.
+
+Para forzar una actualización: **Actions** → «Actualizar precios del gasóleo» → **Run workflow**. También puede hacerse en local con `pip install openpyxl==3.1.5` y `python3 scripts/actualizar.py`.
 
 ## Formato de data.json
 
-Cada fila de `rows` es `[fecha (serial Excel), PVP, PVP sin IVA, impuesto hidrocarburos, PAI, devolución gasóleo profesional, Pmed MMA ≥ 7,5 t, Pmed MMA < 7,5 t]`, en €/litro.
+`fileDate` y `source` son la fecha y la dirección de la Excel; `officialSource` y `officialDate`, las de la calculadora oficial (última fecha publicada en ella). Cada fila de `rows` es `[fecha (serial Excel), PVP, PVP sin IVA, impuesto hidrocarburos, PAI, devolución gasóleo profesional, Pmed MMA ≥ 7,5 t, Pmed MMA < 7,5 t]`, en €/litro. Las fechas que solo están en la calculadora oficial llevan `null` en las columnas que salen de la Excel.
 
 ## Versión de pruebas
 
